@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>SEO for Course Creators &amp; EdTech Brands — 4-Part Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing foundation with polished turquoise interactive accent */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  /* Ink */
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  /* Rules */
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+  --outline-control: #b5b0a3;
+
+  /* Polished Turquoise Primary Accent (WCAG AA >= 4.77:1 with #ffffff) */
+  --primary: #0b807d;
+  --primary-hover: #096a68;
+  --primary-active: #075553;
+  --on-primary: #ffffff;
+  --primary-container: #dff5f4;
+  --on-primary-container: #075957;
+
+  /* Supporting editorial tones */
+  --secondary: #086966;
+  --tertiary: #785008;
+  --highlight-gold: #f2b705;
+  --on-highlight-gold: #17181a;
+
+  /* Semantic states */
+  --positive: #1b6e49;
+  --positive-container: #e3f4ec;
+  --warning: #8f5300;
+  --warning-container: #fdf1dc;
+  --error: #b42318;
+  --error-container: #fdeceb;
+  --on-error: #ffffff;
+
+  /* Focus ring */
+  --focus: #0b807d;
+  --focus-glow: 0 0 0 3px rgba(11, 128, 125, 0.28);
+
+  /* Data series */
+  --data-1: #0b807d;
+  --data-2: #d99000;
+  --data-3: #1f4e5f;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* Fonts */
+  --font-headline: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-label: 'Geist Mono', monospace;
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.65rem);
+  --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 3.75rem;
+  --space-3xl: 5rem;
+
+  /* Shape & effects */
+  --rounded: 0.375rem;
+  --rounded-lg: 0.5rem;
+  --rounded-pill: 9999px;
+  --badge-radius: 0.25rem;
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.06em;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+
+/* Strict overflow protection across all containers and controls */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.page-grid *,
+.figure-card,
+.tab-panel,
+.tab-btn,
+.btn,
+.pill-nav-btn,
+.cluster-node,
+.metric-tile {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking);
+  color: var(--on-surface);
+  margin: 0;
+  line-height: 1.14;
+}
+h1 { font-size: var(--display-size); }
+h2 { font-size: var(--headline-size); }
+h3 { font-size: var(--subhead-size); font-family: var(--font-body); font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+p { margin: 0 0 var(--space-md) 0; max-width: 68ch; }
+p:last-child { margin-bottom: 0; }
+
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  color: var(--secondary);
+  max-width: 64ch;
+  margin-top: var(--space-sm);
+}
+
+.lead-prose {
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  max-width: 66ch;
+}
+
+/* Dossier Header & Bars */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  white-space: normal;
+  line-height: 1.3;
+}
+.dossier-pill--gold {
+  background: var(--highlight-gold);
+  color: var(--on-highlight-gold);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+}
+
+/* Masthead & Series Navigation */
+.masthead {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--card-border);
+}
+.masthead-subtitle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+  margin-top: var(--space-md);
+}
+.progress-summary-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  height: auto;
+}
+.progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+.progress-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+.progress-score {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-pill);
+  overflow: hidden;
+  margin-bottom: var(--space-sm);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: var(--rounded-pill);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.progress-caption {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Series Jump Navigation Tabs */
+.series-nav {
+  margin-top: var(--space-lg);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.series-nav-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--on-surface);
+  white-space: normal;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out),
+              transform var(--dur-micro) var(--ease-out);
+}
+.series-nav-card:hover {
+  background: var(--primary-container);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.series-nav-card.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.series-nav-part {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  font-weight: 600;
+  color: var(--secondary);
+}
+.series-nav-card.is-active .series-nav-part {
+  color: var(--primary-container);
+}
+.series-nav-title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+/* Focus states */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Buttons (Turquoise Accent) */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  height: auto;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  white-space: normal;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out),
+              transform var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+.btn-primary:active {
+  background: var(--primary-active);
+}
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--secondary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn-subtle {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.btn-subtle:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn-danger-outline {
+  background: var(--surface-container-low);
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger-outline:hover {
+  background: var(--error-container);
+}
+.btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Interactive Tabs (Turquoise Accent) */
+.tab-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+}
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out);
+}
+.tab-btn:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.tab-btn[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.tab-index {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  opacity: 0.9;
+}
+.tab-panel {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  height: auto;
+}
+.tab-panel[hidden] { display: none; }
+
+/* Sections & Editorial Layout */
+.article-section {
+  padding-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.section-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Crisp White Figure Cards & Aside Boxes */
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  height: auto;
+}
+.figure-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  height: auto;
+}
+.aside-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--secondary);
+  margin-bottom: var(--space-xs);
+}
+
+/* Card Grids */
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+/* Sub-cards */
+.info-tile {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.info-tile--highlight {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+}
+.query-chip {
+  display: inline-block;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  white-space: normal;
+  line-height: 1.45;
+  max-width: 100%;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+  background: var(--surface-container);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--section-rule);
+}
+td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+tr:last-child td { border-bottom: none; }
+
+/* Form Inputs (Always-visible labels above inputs) */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-group--full {
+  grid-column: 1 / -1;
+}
+.field-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--on-surface);
+  line-height: 1.35;
+}
+.field-hint {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  line-height: 1.4;
+}
+.text-input,
+.text-area,
+.select-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-control);
+  border-radius: var(--rounded);
+  line-height: 1.45;
+  transition: box-shadow var(--dur-micro) var(--ease-out);
+}
+.text-area {
+  min-height: 84px;
+  resize: vertical;
+}
+.text-input:focus,
+.text-area:focus,
+.select-input:focus {
+  outline: none;
+  box-shadow: var(--focus-glow);
+  border-color: var(--primary);
+}
+
+/* Checklist rows (Turquoise Accent) */
+.checklist-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  min-height: 44px;
+  height: auto;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out);
+}
+.check-item:hover {
+  background: var(--primary-container);
+}
+.check-item.is-checked {
+  background: var(--primary-container);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.check-item input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+.check-text {
+  font-size: 0.925rem;
+  line-height: 1.45;
+  color: var(--on-surface);
+}
+.check-sub {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  margin-top: 2px;
+}
+
+/* Before / After Copy Comparison */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.compare-box {
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  height: auto;
+}
+.compare-box--weak {
+  background: var(--error-container);
+  border-color: var(--error);
+}
+.compare-box--strong {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+.compare-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  display: inline-block;
+  margin-bottom: var(--space-xs);
+}
+.compare-box--weak .compare-tag { color: var(--error); }
+.compare-box--strong .compare-tag { color: var(--on-primary-container); }
+
+/* Interactive Cluster Map (Part 3) */
+.cluster-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.cluster-diagram-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.cluster-svg {
+  width: 100%;
+  height: auto;
+  min-height: 260px;
+  display: block;
+}
+.cluster-line {
+  stroke: var(--data-context);
+  stroke-width: 2;
+  transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+}
+.cluster-line.is-active {
+  stroke: var(--primary);
+  stroke-width: 3.5;
+}
+.cluster-line.is-anti {
+  stroke: var(--error);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+.cluster-nodes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.cluster-node-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-control);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  white-space: normal;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.cluster-node-btn:hover {
+  background: var(--primary-container);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.cluster-node-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.cluster-node-role {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--secondary);
+}
+.cluster-node-btn[aria-pressed="true"] .cluster-node-role {
+  color: var(--primary-container);
+}
+
+/* Funnel Simulator (Part 4) */
+.funnel-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.slider-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.slider-row:last-child { border-bottom: none; padding-bottom: 0; }
+.slider-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 98px;
+  gap: var(--space-sm);
+  align-items: end;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  min-height: 44px;
+  cursor: pointer;
+}
+.num-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-control);
+  border-radius: var(--rounded);
+  text-align: right;
+}
+.funnel-chart-wrap {
+  min-height: 260px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.funnel-svg {
+  width: 100%;
+  height: auto;
+  min-height: 240px;
+  display: block;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.metric-tile {
+  background: var(--background);
+  border: var(--card-border);
+  border-top: 2px solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  height: auto;
+}
+.metric-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+}
+.metric-value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+/* Diagnostic Banner */
+.diagnosis-card {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border: 1px solid var(--outline-variant);
+  height: auto;
+}
+.diagnosis-card--healthy {
+  background: var(--positive-container);
+  border-color: var(--positive);
+}
+.diagnosis-card--warn {
+  background: var(--warning-container);
+  border-color: var(--warning);
+}
+.diagnosis-card--alert {
+  background: var(--error-container);
+  border-color: var(--error);
+}
+
+/* Collapsible details */
+details.editorial-details {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+details.editorial-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--secondary);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  list-style: none;
+}
+details.editorial-details summary::-webkit-details-marker { display: none; }
+details.editorial-details[open] summary {
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.details-toggle-hint {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--primary);
+}
+
+/* Bullet list styling */
+.clean-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.clean-list li {
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+/* Inline status toast */
+.inline-status {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  min-height: 1.4em;
+}
+
+/* Footer */
+.site-footer {
+  border-top: var(--section-rule);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-2xl);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .series-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .masthead-subtitle-row,
+  .section-intro-grid,
+  .cluster-layout,
+  .funnel-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .series-nav,
+  .card-grid-2,
+  .form-grid,
+  .checklist-list,
+  .compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .figure-card,
+  .tab-panel {
+    padding: var(--space-md);
+  }
+  .slider-controls {
+    grid-template-columns: minmax(0, 1fr) 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">4-Part Series</span>
+        <span class="dossier-meta">SEO for Course Creators &amp; EdTech Brands</span>
+      </div>
+      <span class="dossier-meta">Interactive Playbook &amp; Workbench</span>
+    </div>
+
+    <h1>Turn Organic Search Into Ready-to-Learn Enrollments</h1>
+
+    <div class="masthead-subtitle-row">
+      <p class="standfirst">
+        Publishing disconnected blog posts rarely fills cohorts. This four-part guide connects learner-intent keywords, conversion-focused course landing pages, topic clusters, and funnel measurement into one repeatable enrollment system.
+      </p>
+
+      <div class="progress-summary-card" aria-live="polite">
+        <div class="progress-header">
+          <span class="progress-label">Playbook Completion</span>
+          <span class="progress-score" id="overall-progress-label">0% Complete</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+        <p class="progress-caption" id="overall-progress-caption">
+          Complete the weekly keyword map, landing page audit, and cluster plan below to build your exportable strategy.
+        </p>
+      </div>
+    </div>
+
+    <nav class="series-nav" aria-label="Blog series parts">
+      <button type="button" class="series-nav-card is-active" data-target="part-1" onclick="jumpToPart('part-1', this)">
+        <span class="series-nav-part">Part 01 · Keywords</span>
+        <span class="series-nav-title">Find Keywords That Attract Ready-to-Learn Students</span>
+      </button>
+      <button type="button" class="series-nav-card" data-target="part-2" onclick="jumpToPart('part-2', this)">
+        <span class="series-nav-part">Part 02 · Conversion</span>
+        <span class="series-nav-title">Course Landing Page SEO That Drives Enrollments</span>
+      </button>
+      <button type="button" class="series-nav-card" data-target="part-3" onclick="jumpToPart('part-3', this)">
+        <span class="series-nav-part">Part 03 · Architecture</span>
+        <span class="series-nav-title">Build Content Clusters Around Courses</span>
+      </button>
+      <button type="button" class="series-nav-card" data-target="part-4" onclick="jumpToPart('part-4', this)">
+        <span class="series-nav-part">Part 04 · Analytics</span>
+        <span class="series-nav-title">Measure SEO Beyond Traffic</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="page-grid" style="padding: 0; max-width: 100%;">
+
+    <!-- ============================================================ -->
+    <!-- PART 1: KEYWORD RESEARCH                                      -->
+    <!-- ============================================================ -->
+    <section id="part-1" class="article-section" aria-labelledby="part-1-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Part 01</span>
+          <span class="dossier-meta">Learner-Intent Keyword Strategy</span>
+        </div>
+        <span class="dossier-meta">Stage 1 of 4</span>
+      </div>
+
+      <h2 id="part-1-heading">High-Volume Keywords Attract Browsers; Intent Keywords Attract Students</h2>
+
+      <div class="section-intro-grid">
+        <div>
+          <p class="lead-prose">
+            Many course creators and EdTech brands publish consistently, gain modest traffic, and still see few enrollments. The bottleneck is rarely content volume—it is a mismatch between what you publish and what prospective learners type when they recognize a problem, compare solutions, and decide to invest in a program.
+          </p>
+          <p class="lead-prose">
+            Effective course SEO starts with a sharper question than <em>“Which keywords have the highest search volume?”</em> Instead ask: <strong>“What does my ideal learner search when they recognize a problem, compare solutions, and decide to enroll?”</strong>
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-kicker">Why Broad Keywords Fail</div>
+          <p style="font-size: 0.9375rem;">
+            A broad term like <span class="query-chip">“AI in education”</span> mixes school leaders reviewing policy, students finishing homework, researchers, and competitors. A narrower phrase like <span class="query-chip">“AI in education course for teachers”</span> carries lower search volume—but specifies the audience, topic, and preferred learning format.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Interactive Module 1A: Three Stages of Learner Intent Tabs -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3>The Three Stages of Learner Intent</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Select each stage to inspect the search mindset, content format, and conversion step—never force one blog post to serve every stage.
+            </p>
+          </div>
+          <span class="dossier-pill">Interactive Explorer</span>
+        </div>
+
+        <div class="tab-group" data-tab-group="intent">
+          <div class="tab-list" role="tablist" aria-label="Learner intent stages">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="intent-panel-1" id="intent-tab-1" onclick="selectTab('intent', 'intent-panel-1', this)">
+              <span class="tab-index">01</span> Problem-Aware
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="intent-panel-2" id="intent-tab-2" onclick="selectTab('intent', 'intent-panel-2', this)">
+              <span class="tab-index">02</span> Solution-Aware
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="intent-panel-3" id="intent-tab-3" onclick="selectTab('intent', 'intent-panel-3', this)">
+              <span class="tab-index">03</span> Decision-Aware
+            </button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="intent-panel-1" aria-labelledby="intent-tab-1">
+            <div class="card-grid-3">
+              <div class="info-tile">
+                <span class="index-num">Learner Mindset</span>
+                <strong>Recognizes a challenge</strong>
+                <p style="font-size: 0.92rem;">The educator knows lesson prep takes too long or needs classroom structure, but has not chosen a tool or training program yet.</p>
+              </div>
+              <div class="info-tile info-tile--highlight">
+                <span class="index-num">Example Search</span>
+                <span class="query-chip">“How can teachers use AI for lesson planning?”</span>
+                <p style="font-size: 0.92rem; margin-top: var(--space-xs);">Modifier cues: <em>how to, what is, examples, guide</em>.</p>
+              </div>
+              <div class="info-tile">
+                <span class="index-num">Content &amp; Next Step</span>
+                <strong>Blog guide, video, or checklist</strong>
+                <p style="font-size: 0.92rem;">Lead with practical guidance first. Offer a free AI lesson-planning checklist or course syllabus at the end—not an immediate hard sell.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="intent-panel-2" aria-labelledby="intent-tab-2" hidden>
+            <div class="card-grid-3">
+              <div class="info-tile">
+                <span class="index-num">Learner Mindset</span>
+                <strong>Compares tools &amp; providers</strong>
+                <p style="font-size: 0.92rem;">The prospective student knows what kind of solution they need and is evaluating methods, frameworks, tools, or instructors.</p>
+              </div>
+              <div class="info-tile info-tile--highlight">
+                <span class="index-num">Example Search</span>
+                <span class="query-chip">“Best AI tools for classroom assessment”</span>
+                <p style="font-size: 0.92rem; margin-top: var(--space-xs);">Modifier cues: <em>best, tools, versus, worth it, comparison</em>.</p>
+              </div>
+              <div class="info-tile">
+                <span class="index-num">Content &amp; Next Step</span>
+                <strong>Comparison post or webinar</strong>
+                <p style="font-size: 0.92rem;">Deliver unbiased comparisons, case studies, or live walkthroughs, then introduce your course after demonstrating real value.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="intent-panel-3" aria-labelledby="intent-tab-3" hidden>
+            <div class="card-grid-3">
+              <div class="info-tile">
+                <span class="index-num">Learner Mindset</span>
+                <strong>Ready to evaluate a program</strong>
+                <p style="font-size: 0.92rem;">The learner has decided structured training is the right path and wants clear outcomes, curriculum, credibility, and pricing.</p>
+              </div>
+              <div class="info-tile info-tile--highlight">
+                <span class="index-num">Example Search</span>
+                <span class="query-chip">“AI in education course for teachers”</span>
+                <p style="font-size: 0.92rem; margin-top: var(--space-xs);">Modifier cues: <em>course, certification, program, for teachers</em>.</p>
+              </div>
+              <div class="info-tile">
+                <span class="index-num">Content &amp; Next Step</span>
+                <strong>Dedicated course landing page</strong>
+                <p style="font-size: 0.92rem;">Never route decision-stage searches to your homepage. Send them straight to a dedicated course page with syllabus, FAQs, and one clear enrollment CTA.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Step Workflow Table -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3>Five-Step Keyword Research Workflow</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Move from course promise to prioritized learner queries in five structured steps.
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Action</th>
+                <th>Applied Example (AI in Education for Teachers)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="index-num">01</span></td>
+                <td><strong>Define outcome &amp; audience</strong><br>Use: “I help [audience] achieve [outcome] through [course].”</td>
+                <td>“I help school teachers use AI tools responsibly to save planning time and improve classroom assessment.”</td>
+              </tr>
+              <tr>
+                <td><span class="index-num">02</span></td>
+                <td><strong>Create seed keywords</strong><br>Extract broad starting phrases from your core topic.</td>
+                <td>AI in education · AI for teachers · AI lesson planning · AI classroom assessment · AI teacher training</td>
+              </tr>
+              <tr>
+                <td><span class="index-num">03</span></td>
+                <td><strong>Expand with learner language</strong><br>Add modifiers: <em>how to, best, tools, for teachers, versus, certification, course</em>.</td>
+                <td>“How to use AI for lesson planning” · “Best AI lesson planning prompts” · “AI lesson planning course for teachers”</td>
+              </tr>
+              <tr>
+                <td><span class="index-num">04</span></td>
+                <td><strong>Group keywords by intent</strong><br>Assign each query to Problem, Solution, or Decision stage.</td>
+                <td>Guides answer <em>how-to</em> queries; dedicated course landing pages target <em>course / certification</em> queries.</td>
+              </tr>
+              <tr>
+                <td><span class="index-num">05</span></td>
+                <td><strong>Prioritize relevance &amp; value</strong><br>Check learner fit, quality edge, and natural path to lead magnet or enrollment.</td>
+                <td>Choose lower-volume queries that attract teachers ready to download a checklist or enroll over broad traffic terms.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Module 1B: One-Page Keyword Map Builder -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3>Weekly Action Step: Build Your One-Page Keyword Map</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Start with one flagship course. Load an example program or type your own five fields—changes save automatically.
+            </p>
+          </div>
+          <span class="inline-status" id="kw-save-status">Ready</span>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-secondary" onclick="loadKeywordPreset('ai-teachers')">Example: AI in Education for Teachers</button>
+          <button type="button" class="btn btn-subtle" onclick="loadKeywordPreset('blockchain')">Example: Blockchain in Higher Ed</button>
+          <button type="button" class="btn btn-subtle" onclick="loadKeywordPreset('principals')">Example: Principal Leadership</button>
+          <button type="button" class="btn btn-subtle" onclick="loadKeywordPreset('gamification')">Example: Gamification Certification</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="kw-course">1. Flagship Course Name &amp; Primary Audience</label>
+            <input class="text-input" id="kw-course" type="text" placeholder="e.g., AI in Education for K-12 Teachers" oninput="saveKeywordMap()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="kw-primary">2. Primary Course Keyword (Decision Stage)</label>
+            <input class="text-input" id="kw-primary" type="text" placeholder="e.g., AI in education course for teachers" oninput="saveKeywordMap()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="kw-awareness">3. Awareness-Stage Blog Topic (Problem-Aware)</label>
+            <input class="text-input" id="kw-awareness" type="text" placeholder="e.g., How teachers can use AI for lesson planning" oninput="saveKeywordMap()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="kw-comparison">4. Comparison-Stage Blog Topic (Solution-Aware)</label>
+            <input class="text-input" id="kw-comparison" type="text" placeholder="e.g., Best AI tools for classroom assessment" oninput="saveKeywordMap()">
+          </div>
+          <div class="field-group field-group--full">
+            <label class="field-label" for="kw-outcome">5. One-Sentence Course Outcome &amp; Lead Magnet</label>
+            <input class="text-input" id="kw-outcome" type="text" placeholder="e.g., I help teachers save planning time responsibly — Lead magnet: Free AI Lesson-Planning Checklist" oninput="saveKeywordMap()">
+          </div>
+        </div>
+      </div>
+
+      <details class="editorial-details">
+        <summary>
+          <span>Common Keyword Mistakes to Avoid</span>
+          <span class="details-toggle-hint">Expand Checklist</span>
+        </summary>
+        <ul class="clean-list">
+          <li><strong>Targeting only broad topics:</strong> High-volume generic terms build surface awareness but rarely drive enrollments on their own.</li>
+          <li><strong>Creating one post per keyword:</strong> Build connected content clusters rather than publishing near-duplicate articles.</li>
+          <li><strong>Ignoring learner language:</strong> Mirror the exact phrasing prospective students use in searches, emails, and webinars.</li>
+          <li><strong>Sending all traffic to the homepage:</strong> Route decision-stage searches to dedicated course landing pages.</li>
+          <li><strong>Measuring only rankings:</strong> Track email signups, syllabus downloads, webinar registrations, and enrollments alongside rank.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 2: COURSE LANDING PAGE SEO                               -->
+    <!-- ============================================================ -->
+    <section id="part-2" class="article-section" aria-labelledby="part-2-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Part 02</span>
+          <span class="dossier-meta">Landing Page Optimization &amp; Conversion</span>
+        </div>
+        <span class="dossier-meta">Stage 2 of 4</span>
+      </div>
+
+      <h2 id="part-2-heading">One Course, One Audience, One Outcome: Turning Organic Visitors Into Enrollments</h2>
+
+      <div class="section-intro-grid">
+        <div>
+          <p class="lead-prose">
+            A course landing page serves two objectives simultaneously: help search engines understand exactly what the program teaches, and persuade qualified visitors to take the next step—enrolling, joining a waitlist, downloading a syllabus, or booking a consultation call.
+          </p>
+          <p class="lead-prose">
+            A generic “Courses” catalog page cannot rank effectively for every learner search. Dedicated landing pages for distinct programs—such as <em>AI in Education Course for Teachers</em> or <em>Leadership Development Program for School Principals</em>—let visitors recognize value within seconds.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-kicker">5 Questions Answered in Seconds</div>
+          <ol class="clean-list" style="font-size: 0.9375rem;">
+            <li>Is this course for me?</li>
+            <li>What will I learn?</li>
+            <li>Who is teaching it?</li>
+            <li>Is it credible?</li>
+            <li>What should I do next?</li>
+          </ol>
+        </aside>
+      </div>
+
+      <!-- Interactive Module 2A: 5-Part Landing Page Framework + Weak vs Strong Copy Tabs -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3>The Five-Part Course Landing Page Framework</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Explore each section of a high-converting course page and compare weak generic copy against optimized enrollment copy.
+            </p>
+          </div>
+          <span class="dossier-pill">Before / After Guide</span>
+        </div>
+
+        <div class="tab-group" data-tab-group="lp">
+          <div class="tab-list" role="tablist" aria-label="Course landing page framework elements">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="lp-panel-1" id="lp-tab-1" onclick="selectTab('lp', 'lp-panel-1', this)">
+              <span class="tab-index">01</span> Title Tag &amp; H1
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="lp-panel-2" id="lp-tab-2" onclick="selectTab('lp', 'lp-panel-2', this)">
+              <span class="tab-index">02</span> Opening Promise
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="lp-panel-3" id="lp-tab-3" onclick="selectTab('lp', 'lp-panel-3', this)">
+              <span class="tab-index">03</span> Outcome Curriculum
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="lp-panel-4" id="lp-tab-4" onclick="selectTab('lp', 'lp-panel-4', this)">
+              <span class="tab-index">04</span> Credibility &amp; Proof
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="lp-panel-5" id="lp-tab-5" onclick="selectTab('lp', 'lp-panel-5', this)">
+              <span class="tab-index">05</span> FAQs &amp; Primary CTA
+            </button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="lp-panel-1" aria-labelledby="lp-tab-1">
+            <p>Both the search-result title tag and the on-page H1 heading must communicate the course topic and specific audience naturally—without keyword stuffing.</p>
+            <div class="compare-grid">
+              <div class="compare-box compare-box--weak">
+                <span class="compare-tag">Avoid: Generic Catalog Heading</span>
+                <p><strong>Title:</strong> Our Courses | EdTech Academy<br><strong>H1:</strong> AI Training Program</p>
+              </div>
+              <div class="compare-box compare-box--strong">
+                <span class="compare-tag">Use: Audience + Outcome</span>
+                <p><strong>Title:</strong> AI in Education Course for Teachers | Practical Classroom Applications<br><strong>H1:</strong> AI in Education Course for Teachers<br><strong>Subheading:</strong> Learn how to use AI responsibly to save planning time and improve classroom assessment.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="lp-panel-2" aria-labelledby="lp-tab-2" hidden>
+            <p>Your opening section above the fold should identify the exact audience, the problem solved, and the concrete transformation learners can expect.</p>
+            <div class="compare-grid">
+              <div class="compare-box compare-box--weak">
+                <span class="compare-tag">Avoid: Vague Slogan</span>
+                <p>“Learn the future of education and explore emerging technology.”</p>
+              </div>
+              <div class="compare-box compare-box--strong">
+                <span class="compare-tag">Use: Specific Transformation</span>
+                <p>“This practical course helps teachers use AI tools for lesson planning, assessment, and classroom engagement—without compromising academic integrity.”</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="lp-panel-3" aria-labelledby="lp-tab-3" hidden>
+            <p>Outcome-focused module names help prospective students visualize practical skills while naturally incorporating relevant search terms.</p>
+            <div class="compare-grid">
+              <div class="compare-box compare-box--weak">
+                <span class="compare-tag">Avoid: Generic Module Labels</span>
+                <ul class="clean-list">
+                  <li>Module 1: Introduction</li>
+                  <li>Module 2: AI Tools</li>
+                  <li>Module 3: Assessment</li>
+                  <li>Module 4: Ethics</li>
+                </ul>
+              </div>
+              <div class="compare-box compare-box--strong">
+                <span class="compare-tag">Use: Practical Learning Outcomes</span>
+                <ul class="clean-list">
+                  <li>Understanding AI in Teaching and Learning</li>
+                  <li>Using AI for Lesson Planning and Content Creation</li>
+                  <li>AI Tools for Classroom Assessment and Feedback</li>
+                  <li>Responsible AI Use and Academic Integrity</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="lp-panel-4" aria-labelledby="lp-tab-4" hidden>
+            <p>Include an instructor profile with relevant qualifications and a professional photo, paired with authentic proof that resonates with educators.</p>
+            <div class="compare-grid">
+              <div class="compare-box compare-box--weak">
+                <span class="compare-tag">Avoid: Unverified Claims</span>
+                <p>“Rated #1 best course by educators worldwide” with no instructor bio, credentials, or real outcomes.</p>
+              </div>
+              <div class="compare-box compare-box--strong">
+                <span class="compare-tag">Use: Grounded Credibility Signals</span>
+                <p>“The course helped me create AI-supported lesson plans in half the time while keeping assessment fair and transparent.” Plus instructor credentials, webinar attendance, or institutional partnerships.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="lp-panel-5" aria-labelledby="lp-tab-5" hidden>
+            <p>Answer common enrollment objections upfront and prioritize <strong>one primary CTA</strong>—placed near the top, after the curriculum, and near the end—to prevent decision friction.</p>
+            <div class="card-grid-2" style="margin-top: var(--space-sm);">
+              <div class="info-tile">
+                <span class="index-num">Essential FAQs to Include</span>
+                <ul class="clean-list" style="font-size: 0.9rem;">
+                  <li>Do I need prior technical knowledge?</li>
+                  <li>How many hours per week will the course require?</li>
+                  <li>Will I receive a certificate?</li>
+                  <li>What tools will I need?</li>
+                  <li>How long will I have access to the course?</li>
+                </ul>
+              </div>
+              <div class="info-tile info-tile--highlight">
+                <span class="index-num">Choose One Primary CTA</span>
+                <p style="font-size: 0.92rem;">Match one clear action to your enrollment model and provide transparent pricing:</p>
+                <div class="btn-row">
+                  <span class="dossier-pill">Enroll Now</span>
+                  <span class="dossier-pill">Join the Waitlist</span>
+                  <span class="dossier-pill">Download the Syllabus</span>
+                  <span class="dossier-pill">Book a Consultation Call</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Module 2B: Course Landing Page Audit & On-Page SEO Checklist -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3>Interactive Landing Page Audit &amp; On-Page SEO Checklist</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Audit one flagship course landing page before publishing or updating. Check each item you have verified.
+            </p>
+          </div>
+          <span class="dossier-pill" id="audit-score-pill">0 / 12 Verified</span>
+        </div>
+
+        <div class="checklist-list" id="lp-checklist">
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-1" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Title &amp; H1 match audience and outcome</strong><span class="check-sub">Primary keyword appears naturally in title tag, H1, URL, opening paragraph, and a subheading.</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-2" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Above-the-fold clarity within seconds</strong><span class="check-sub">Opening promise names audience, problem, and transformation without dense text walls.</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-3" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Benefit-driven meta description with CTA</strong><span class="check-sub">Encourages qualified searchers to click through from search results.</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-4" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Outcome-focused curriculum headings</strong><span class="check-sub">Modules describe practical skills instead of generic labels like “Introduction.”</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-5" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Original course copy (zero duplicates)</strong><span class="check-sub">Unique descriptions, outcomes, and FAQs—never copied from a marketplace listing.</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-6" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Instructor credentials &amp; social proof visible</strong><span class="check-sub">Relevant qualifications, photo, testimonials, ratings, or partnerships.</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-7" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Transparent pricing information</strong><span class="check-sub">Clear tuition, payment terms, or consultation expectations to build trust.</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-8" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Objection-busting FAQs included</strong><span class="check-sub">Covers prerequisites, weekly hours, certificate, required tools, and access duration.</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-9" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Single primary CTA repeated cleanly</strong><span class="check-sub">Placed near the top, after curriculum, and near the bottom without competing actions.</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-10" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Compressed images with descriptive alt text</strong><span class="check-sub">Improves accessibility, visual context, and page load performance.</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-11" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Fast, mobile-friendly layout</strong><span class="check-sub">Readable and friction-free on phones and tablets.</span></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="lp-12" onchange="toggleChecklistItem(this)">
+            <span class="check-text"><strong>Internal links &amp; Course / BreadcrumbList schema</strong><span class="check-sub">Connects to supporting blog posts and lead magnets, with structured data implemented.</span></span>
+          </label>
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-secondary" onclick="setAllChecklist(true)">Mark All Verified</button>
+          <button type="button" class="btn btn-subtle" onclick="setAllChecklist(false)">Clear Checklist</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 3: CONTENT CLUSTERS                                      -->
+    <!-- ============================================================ -->
+    <section id="part-3" class="article-section" aria-labelledby="part-3-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Part 03</span>
+          <span class="dossier-meta">Topic Authority &amp; Internal Linking</span>
+        </div>
+        <span class="dossier-meta">Stage 3 of 4</span>
+      </div>
+
+      <h2 id="part-3-heading">Build Content Clusters That Move Learners From Curiosity to Enrollment</h2>
+
+      <div class="section-intro-grid">
+        <div>
+          <p class="lead-prose">
+            Publishing disconnected articles about random topics each week may bring occasional clicks, but it rarely builds topical authority or consistent course sales. A <strong>content cluster</strong> is a connected system: one comprehensive pillar page supported by focused cluster posts and strategic internal links guiding readers toward a flagship course.
+          </p>
+          <p class="lead-prose">
+            Think of a content cluster like a textbook: the <strong>pillar page is the syllabus</strong>, the <strong>cluster posts are the chapters</strong>, and your <strong>course landing page is the complete learning experience</strong>. Start small with <strong>1 pillar page, 5 to 8 cluster posts, 1 lead magnet, and 1 course page</strong>.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-kicker">How to Choose a Cluster Theme</div>
+          <ul class="clean-list" style="font-size: 0.9375rem;">
+            <li>Directly related to one flagship course</li>
+            <li>Broad enough to support 5–8 focused articles</li>
+            <li>Specific enough to attract your ideal learner</li>
+            <li>Grounded in genuine learner questions (emails, webinars, FAQs)</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Interactive Module 3A: Hub-and-Spoke Content Cluster Map -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3>Interactive Content Cluster Architecture &amp; Internal Linking Rules</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Select any node in the <em>AI in Education for Teachers</em> cluster to trace internal links and inspect anchor-text rules.
+            </p>
+          </div>
+          <button type="button" class="btn btn-subtle" id="toggle-antipattern-btn" aria-pressed="false" onclick="toggleAntiPattern()">
+            Compare Mistake: Homepage-Only Linking
+          </button>
+        </div>
+
+        <div class="cluster-layout">
+          <div class="cluster-diagram-box">
+            <svg class="cluster-svg" viewBox="0 0 600 320" role="img" aria-label="Content cluster diagram connecting cluster posts to pillar page, lead magnet, and course landing page">
+              <!-- Bidirectional Hub & Spoke Lines -->
+              <line id="link-sp1" class="cluster-line is-active" x1="115" y1="55" x2="295" y2="150" />
+              <line id="link-sp2" class="cluster-line is-active" x1="115" y1="150" x2="295" y2="150" />
+              <line id="link-sp3" class="cluster-line is-active" x1="115" y1="245" x2="295" y2="150" />
+              <line id="link-sp4" class="cluster-line" x1="295" y1="46" x2="295" y2="150" />
+              <line id="link-sp5" class="cluster-line" x1="295" y1="258" x2="295" y2="150" />
+              <!-- Related cross-link -->
+              <line id="link-cross" class="cluster-line" x1="115" y1="150" x2="115" y2="245" />
+              <!-- Pillar to Conversion Nodes -->
+              <line id="link-lead" class="cluster-line is-active" x1="295" y1="150" x2="485" y2="95" />
+              <line id="link-course" class="cluster-line is-active" x1="295" y1="150" x2="485" y2="220" />
+              <line id="link-lead-course" class="cluster-line" x1="485" y1="95" x2="485" y2="220" />
+
+              <!-- Spoke Nodes (Cluster Posts) -->
+              <g>
+                <rect x="20" y="32" width="175" height="44" rx="6" style="fill: var(--surface-container-low); stroke: var(--primary); stroke-width: 1.5;" />
+                <text x="107" y="59" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--on-surface);">AI Lesson Planning</text>
+
+                <rect x="20" y="128" width="175" height="44" rx="6" style="fill: var(--surface-container-low); stroke: var(--primary); stroke-width: 1.5;" />
+                <text x="107" y="155" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--on-surface);">Classroom Assessment</text>
+
+                <rect x="20" y="223" width="175" height="44" rx="6" style="fill: var(--surface-container-low); stroke: var(--primary); stroke-width: 1.5;" />
+                <text x="107" y="250" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--on-surface);">Academic Integrity</text>
+
+                <rect x="210" y="22" width="170" height="40" rx="6" style="fill: var(--surface-container-low); stroke: var(--outline-control); stroke-width: 1.2;" />
+                <text x="295" y="47" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--on-surface);">Responsible AI Use</text>
+
+                <rect x="210" y="242" width="170" height="40" rx="6" style="fill: var(--surface-container-low); stroke: var(--outline-control); stroke-width: 1.2;" />
+                <text x="295" y="267" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--on-surface);">Teacher Productivity</text>
+              </g>
+
+              <!-- Center Hub: Pillar Page -->
+              <g>
+                <rect x="218" y="116" width="154" height="68" rx="8" style="fill: var(--primary); stroke: var(--primary-active); stroke-width: 2;" />
+                <text x="295" y="143" text-anchor="middle" style="font-family: var(--font-label); font-size: 10px; font-weight: 600; fill: var(--primary-container); letter-spacing: 0.08em;">PILLAR PAGE</text>
+                <text x="295" y="162" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; font-weight: 700; fill: var(--on-primary);">Complete AI Guide</text>
+              </g>
+
+              <!-- Conversion Nodes -->
+              <g>
+                <rect x="405" y="68" width="175" height="54" rx="6" style="fill: var(--primary-container); stroke: var(--primary); stroke-width: 1.5;" />
+                <text x="492" y="90" text-anchor="middle" style="font-family: var(--font-label); font-size: 10px; font-weight: 600; fill: var(--on-primary-container);">LEAD MAGNET</text>
+                <text x="492" y="109" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--on-surface);">Checklist / Prompt Pack</text>
+
+                <rect x="405" y="192" width="175" height="58" rx="6" style="fill: var(--surface-container); stroke: var(--outline); stroke-width: 2;" />
+                <text x="492" y="215" text-anchor="middle" style="font-family: var(--font-label); font-size: 10px; font-weight: 600; fill: var(--secondary);">CONVERSION HUB</text>
+                <text x="492" y="234" text-anchor="middle" style="font-family: var(--font-body); font-size: 12px; font-weight: 700; fill: var(--on-surface);">Course Landing Page</text>
+              </g>
+            </svg>
+
+            <div class="cluster-nodes-grid" role="group" aria-label="Cluster node inspector">
+              <button type="button" class="cluster-node-btn" aria-pressed="true" data-node="pillar" onclick="selectClusterNode('pillar', this)">
+                <span class="cluster-node-role">Hub</span>
+                Pillar Page
+              </button>
+              <button type="button" class="cluster-node-btn" aria-pressed="false" data-node="posts" onclick="selectClusterNode('posts', this)">
+                <span class="cluster-node-role">Spokes</span>
+                Cluster Posts (5–8)
+              </button>
+              <button type="button" class="cluster-node-btn" aria-pressed="false" data-node="assets" onclick="selectClusterNode('assets', this)">
+                <span class="cluster-node-role">Trust</span>
+                Lead Magnets &amp; Webinars
+              </button>
+              <button type="button" class="cluster-node-btn" aria-pressed="false" data-node="course" onclick="selectClusterNode('course', this)">
+                <span class="cluster-node-role">Enroll</span>
+                Course Landing Page
+              </button>
+            </div>
+          </div>
+
+          <div class="info-tile" id="cluster-detail-panel" style="padding: var(--space-lg); gap: var(--space-sm);">
+            <span class="index-num" id="cluster-detail-role">Hub · Pillar Page</span>
+            <h3 id="cluster-detail-title">The Complete Guide to AI in Education for Teachers</h3>
+            <p id="cluster-detail-desc" style="font-size: 0.9375rem;">
+              Provides the comprehensive overview (the “syllabus”) of your flagship theme. It links outward to every supporting cluster post and links directly to your lead magnet and course landing page.
+            </p>
+            <div class="aside-box" style="margin-top: var(--space-xs);">
+              <div class="aside-kicker">Internal Linking &amp; Anchor Text Rule</div>
+              <p id="cluster-detail-rule" style="font-size: 0.9rem;">
+                Link the pillar page to every supporting post using descriptive anchor text—for example, <strong>“learn how AI can support classroom assessment”</strong> rather than generic phrases like <em>“click here.”</em>
+              </p>
+            </div>
+            <div style="margin-top: var(--space-xs);">
+              <span class="index-num">5 Core Internal Linking Rules</span>
+              <ul class="clean-list" style="font-size: 0.875rem; margin-top: var(--space-xs);">
+                <li>Link every cluster post back to the pillar page.</li>
+                <li>Link the pillar page out to each supporting post.</li>
+                <li>Cross-link related cluster posts when topics connect.</li>
+                <li>Include a course CTA only where it genuinely helps the reader.</li>
+                <li>Avoid routing every article to your homepage.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Module 3B: Weekly Cluster Plan Builder -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3>Weekly Action Step: Outline Your Flagship Content Cluster</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Plan one theme first so execution stays focused. Your draft is saved automatically and included in your export.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="loadClusterPreset()">Load AI in Education Example</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="cl-course">1. Flagship Course Name</label>
+            <input class="text-input" id="cl-course" type="text" placeholder="e.g., AI in Education for Teachers" oninput="saveClusterPlan()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cl-theme">2. Core Cluster Theme</label>
+            <input class="text-input" id="cl-theme" type="text" placeholder="e.g., AI for teachers" oninput="saveClusterPlan()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cl-pillar">3. Pillar Page Title</label>
+            <input class="text-input" id="cl-pillar" type="text" placeholder="e.g., The Complete Guide to AI in Education for Teachers" oninput="saveClusterPlan()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cl-cta">4. Lead Magnet or Course CTA</label>
+            <input class="text-input" id="cl-cta" type="text" placeholder="e.g., Free AI Lesson-Planning Checklist + Prompt Pack" oninput="saveClusterPlan()">
+          </div>
+          <div class="field-group field-group--full">
+            <label class="field-label" for="cl-posts">5. Five Supporting Cluster Blog Topics (one per line)</label>
+            <textarea class="text-area" id="cl-posts" placeholder="1. How Teachers Can Use AI for Lesson Planning&#10;2. AI Tools for Classroom Assessment..." oninput="saveClusterPlan()"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PART 4: MEASURE SEO BEYOND TRAFFIC                            -->
+    <!-- ============================================================ -->
+    <section id="part-4" class="article-section" aria-labelledby="part-4-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Part 04</span>
+          <span class="dossier-meta">Funnel Metrics &amp; Enrollment Attribution</span>
+        </div>
+        <span class="dossier-meta">Stage 4 of 4</span>
+      </div>
+
+      <h2 id="part-4-heading">Measure SEO Beyond Traffic: Track the Four-Stage Learner Funnel</h2>
+
+      <div class="section-intro-grid">
+        <div>
+          <p class="lead-prose">
+            Thousands of blog views do not prove SEO is working. One visitor who reads a practical article, downloads a checklist, subscribes, visits your course page, and enrolls delivers far more value than hundreds who bounce without taking action.
+          </p>
+          <p class="lead-prose">
+            Measure organic search across four sequential stages—<strong>Discover, Engage, Trust, and Enroll</strong>—using four simple tools: Google Search Console, Google Analytics, UTM links, and your email platform or CRM.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-kicker">5-Metric Monthly Dashboard</div>
+          <ol class="clean-list" style="font-size: 0.9375rem;">
+            <li>Organic sessions</li>
+            <li>Course-page visits</li>
+            <li>Email signups or lead-magnet downloads</li>
+            <li>Enrollments</li>
+            <li>Course-page conversion rate</li>
+          </ol>
+        </aside>
+      </div>
+
+      <!-- Interactive Module 4A: Learner SEO Funnel & Diagnostic Simulator -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3>Interactive Monthly SEO Funnel &amp; Drop-Off Diagnostic</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Enter your monthly flagship-course metrics or load an illustrative diagnostic scenario to spot exactly where learners drop off.
+            </p>
+          </div>
+          <span class="dossier-pill">Diagnostic Model</span>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-secondary" onclick="applyFunnelPreset('healthy')">Reference: Healthy Funnel</button>
+          <button type="button" class="btn btn-subtle" onclick="applyFunnelPreset('low-ctr')">Low Clicks (CTR)</button>
+          <button type="button" class="btn btn-subtle" onclick="applyFunnelPreset('low-engage')">Low Engagement</button>
+          <button type="button" class="btn btn-subtle" onclick="applyFunnelPreset('low-trust')">Low Lead Conversions</button>
+          <button type="button" class="btn btn-subtle" onclick="applyFunnelPreset('low-enroll')">Low Course Enrollments</button>
+        </div>
+
+        <div class="funnel-layout">
+          <div class="slider-stack">
+            <div class="slider-row">
+              <label class="field-label" for="num-impressions">Discover · Organic Impressions (Search Console)</label>
+              <div class="slider-controls">
+                <input type="range" id="slider-impressions" min="1000" max="50000" step="500" value="18000" oninput="syncImpressionsFromSlider(this.value)">
+                <input type="number" id="num-impressions" class="num-input" min="1000" max="100000" step="500" value="18000" oninput="syncImpressionsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <label class="field-label" for="num-clicks">Discover → Organic Clicks / Sessions</label>
+              <div class="slider-controls">
+                <input type="range" id="slider-clicks" min="50" max="10000" step="25" value="900" oninput="syncClicksFromSlider(this.value)">
+                <input type="number" id="num-clicks" class="num-input" min="10" max="50000" step="25" value="900" oninput="syncClicksFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <label class="field-label" for="num-engage">Engage · Content Engagement Rate (%)</label>
+              <div class="slider-controls">
+                <input type="range" id="slider-engage" min="10" max="95" step="1" value="64" oninput="syncEngageFromSlider(this.value)">
+                <input type="number" id="num-engage" class="num-input" min="5" max="100" step="1" value="64" oninput="syncEngageFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <label class="field-label" for="num-leads">Trust · Email Signups &amp; Lead-Magnet Downloads</label>
+              <div class="slider-controls">
+                <input type="range" id="slider-leads" min="0" max="1000" step="5" value="95" oninput="syncLeadsFromSlider(this.value)">
+                <input type="number" id="num-leads" class="num-input" min="0" max="5000" step="5" value="95" oninput="syncLeadsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <label class="field-label" for="num-visits">Course-Page Visits (Organic + Cluster Links)</label>
+              <div class="slider-controls">
+                <input type="range" id="slider-visits" min="10" max="3000" step="10" value="240" oninput="syncVisitsFromSlider(this.value)">
+                <input type="number" id="num-visits" class="num-input" min="0" max="10000" step="10" value="240" oninput="syncVisitsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <label class="field-label" for="num-enroll">Enroll · Monthly Course Enrollments</label>
+              <div class="slider-controls">
+                <input type="range" id="slider-enroll" min="0" max="150" step="1" value="14" oninput="syncEnrollFromSlider(this.value)">
+                <input type="number" id="num-enroll" class="num-input" min="0" max="1000" step="1" value="14" oninput="syncEnrollFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="funnel-chart-wrap">
+            <div class="kpi-strip">
+              <div class="metric-tile">
+                <div class="metric-label">Organic CTR</div>
+                <div class="metric-value" id="kpi-ctr">5.0%</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-label">Lead Capture</div>
+                <div class="metric-value" id="kpi-lead-rate">10.6%</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-label">Course Page CVR</div>
+                <div class="metric-value" id="kpi-course-cvr">5.8%</div>
+              </div>
+            </div>
+
+            <svg class="funnel-svg" id="funnel-svg" viewBox="0 0 600 245" role="img" aria-label="Four-stage learner SEO funnel bar chart">
+              <g id="funnel-bars"></g>
+            </svg>
+
+            <div class="diagnosis-card diagnosis-card--healthy" id="funnel-diagnosis-box" aria-live="polite">
+              <div class="aside-kicker" id="diagnosis-pattern-label">Funnel Diagnosis</div>
+              <h3 id="diagnosis-title" style="margin-bottom: var(--space-xs);">Balanced Stage-to-Stage Progression</h3>
+              <p id="diagnosis-text" style="font-size: 0.9375rem;">
+                Clicks, engagement, lead capture, and course-page conversion are all converting smoothly. Keep expanding cluster posts around topics generating leads.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Module 4B: Funnel Stage Metrics & Tools Tabs -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3>Metrics &amp; Measurement Stack Across the Learner Journey</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Select each stage to inspect the exact metrics to monitor and the tool that tracks them without unnecessary complexity.
+            </p>
+          </div>
+          <span class="dossier-pill">Stage Reference</span>
+        </div>
+
+        <div class="tab-group" data-tab-group="funnel">
+          <div class="tab-list" role="tablist" aria-label="Learner SEO funnel stages">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="funnel-panel-1" id="funnel-tab-1" onclick="selectTab('funnel', 'funnel-panel-1', this)">
+              <span class="tab-index">01</span> Discover (Visibility)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="funnel-panel-2" id="funnel-tab-2" onclick="selectTab('funnel', 'funnel-panel-2', this)">
+              <span class="tab-index">02</span> Engage (Content)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="funnel-panel-3" id="funnel-tab-3" onclick="selectTab('funnel', 'funnel-panel-3', this)">
+              <span class="tab-index">03</span> Trust (Leads)
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="funnel-panel-4" id="funnel-tab-4" onclick="selectTab('funnel', 'funnel-panel-4', this)">
+              <span class="tab-index">04</span> Enroll (Outcomes)
+            </button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="funnel-panel-1" aria-labelledby="funnel-tab-1">
+            <div class="card-grid-2">
+              <div class="info-tile">
+                <span class="index-num">Metrics That Matter</span>
+                <ul class="clean-list" style="font-size: 0.92rem;">
+                  <li>Organic impressions and clicks</li>
+                  <li>Click-through rate (CTR)</li>
+                  <li>Keyword rankings &amp; top landing pages</li>
+                </ul>
+              </div>
+              <div class="info-tile info-tile--highlight">
+                <span class="index-num">Primary Tool: Google Search Console</span>
+                <p style="font-size: 0.92rem;">Reveals how often content appears in search and which queries convert to clicks. High impressions with low CTR point directly to weak title tags or meta descriptions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="funnel-panel-2" aria-labelledby="funnel-tab-2" hidden>
+            <div class="card-grid-2">
+              <div class="info-tile">
+                <span class="index-num">Metrics That Matter</span>
+                <ul class="clean-list" style="font-size: 0.92rem;">
+                  <li>Engagement rate &amp; average engagement time</li>
+                  <li>Scroll depth, bounce rate, and exit rate</li>
+                  <li>Video views and watch time</li>
+                </ul>
+              </div>
+              <div class="info-tile info-tile--highlight">
+                <span class="index-num">Primary Tool: Google Analytics</span>
+                <p style="font-size: 0.92rem;">Checks whether articles fulfill what their titles promise. High clicks with quick exits signal intent mismatch, poor structure, or readability gaps.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="funnel-panel-3" aria-labelledby="funnel-tab-3" hidden>
+            <div class="card-grid-2">
+              <div class="info-tile">
+                <span class="index-num">Metrics That Matter</span>
+                <ul class="clean-list" style="font-size: 0.92rem;">
+                  <li>Email subscribers &amp; consultation bookings</li>
+                  <li>Lead-magnet and syllabus downloads</li>
+                  <li>Webinar registrations</li>
+                </ul>
+              </div>
+              <div class="info-tile info-tile--highlight">
+                <span class="index-num">Primary Tools: UTM Links &amp; Email / CRM</span>
+                <p style="font-size: 0.92rem;">Turns passive reading into ongoing conversations—such as a teacher downloading an <em>AI Lesson-Planning Checklist</em>—and attributes visits from newsletters, LinkedIn, and webinars.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="funnel-panel-4" aria-labelledby="funnel-tab-4" hidden>
+            <div class="card-grid-2">
+              <div class="info-tile">
+                <span class="index-num">Metrics That Matter</span>
+                <ul class="clean-list" style="font-size: 0.92rem;">
+                  <li>Organic course-page visits &amp; conversion rate</li>
+                  <li>Course enrollments &amp; SEO-driven revenue</li>
+                  <li>Email subscribers who later enroll</li>
+                </ul>
+              </div>
+              <div class="info-tile info-tile--highlight">
+                <span class="index-num">Primary Tools: Google Analytics &amp; CRM</span>
+                <p style="font-size: 0.92rem;">Connects search visibility to revenue. High course visits with low enrollments indicate missing clarity, weak social proof, or unclear pricing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- UNIFIED WORKSPACE SUMMARY & EXPORT                           -->
+    <!-- ============================================================ -->
+    <section id="action-export" class="article-section" aria-labelledby="export-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill--gold">Action Plan</span>
+          <span class="dossier-meta">Export &amp; Workspace Controls</span>
+        </div>
+        <span class="inline-status" id="workspace-status">Saved to session workspace</span>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h2 id="export-heading" style="font-size: var(--headline-size);">Your Four-Part Course SEO Action Plan</h2>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              Download your completed keyword map, landing page checklist score, content cluster outline, and funnel metrics for your team.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-grid-4" style="margin-bottom: var(--space-lg);">
+          <div class="info-tile">
+            <span class="index-num">Part 01 · Keyword Map</span>
+            <strong id="summary-course-name">Not started yet</strong>
+            <span style="font-size: 0.85rem; color: var(--on-surface-variant);" id="summary-course-kw">Fill in your flagship course above.</span>
+          </div>
+          <div class="info-tile">
+            <span class="index-num">Part 02 · Page Audit</span>
+            <strong id="summary-audit-score">0 of 12 verified</strong>
+            <span style="font-size: 0.85rem; color: var(--on-surface-variant);">On-page &amp; conversion readiness</span>
+          </div>
+          <div class="info-tile">
+            <span class="index-num">Part 03 · Cluster Plan</span>
+            <strong id="summary-cluster-pillar">Not started yet</strong>
+            <span style="font-size: 0.85rem; color: var(--on-surface-variant);" id="summary-cluster-theme">Define your pillar title and 5 posts.</span>
+          </div>
+          <div class="info-tile">
+            <span class="index-num">Part 04 · Funnel Snapshot</span>
+            <strong id="summary-funnel-enroll">14 enrollments / mo</strong>
+            <span style="font-size: 0.85rem; color: var(--on-surface-variant);" id="summary-funnel-diag">Balanced progression</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="exportActionPlan('txt')">Download Action Plan (.txt)</button>
+          <button type="button" class="btn btn-secondary" onclick="exportActionPlan('csv')">Export Funnel &amp; Audit (.csv)</button>
+          <button type="button" class="btn btn-danger-outline" id="reset-workspace-btn" onclick="resetWorkspace(this)">Reset Workspace</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p style="max-width: 72ch;">
+      <strong>Source Attribution:</strong> Synthesized from the four-part editorial series <em>SEO for Course Creators and EdTech Brands</em> (Consultant2U): Part 1, <em>How Course Creators Can Find Keywords That Attract Ready-to-Learn Students</em>; Part 2, <em>Course Landing Page SEO: How to Turn Organic Visitors into Enrollments</em>; Part 3, <em>Build Content Clusters Around Courses</em>; and Part 4, <em>Measure SEO Beyond Traffic</em>. Illustrative funnel figures in Part 4 serve as an interactive benchmark model.
+    </p>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+const DEFAULT_STATE = {
+  kwCourse: ``,
+  kwPrimary: ``,
+  kwAwareness: ``,
+  kwComparison: ``,
+  kwOutcome: ``,
+  checklist: {},
+  clCourse: ``,
+  clTheme: ``,
+  clPillar: ``,
+  clCta: ``,
+  clPosts: ``,
+  funnel: {
+    impressions: 18000,
+    clicks: 900,
+    engage: 64,
+    leads: 95,
+    visits: 240,
+    enroll: 14
+  }
+};
+
+let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+let antiPatternVisible = false;
+let currentClusterNode = `pillar`;
+let persistTimer = null;
+
+const KEYWORD_PRESETS = {
+  'ai-teachers': {
+    course: `AI in Education for Teachers`,
+    primary: `AI in education course for teachers`,
+    awareness: `How teachers can use AI for lesson planning`,
+    comparison: `Best AI tools for classroom assessment`,
+    outcome: `I help school teachers use AI tools responsibly to save planning time and improve classroom assessment — Lead magnet: Free AI Lesson-Planning Checklist`
+  },
+  'blockchain': {
+    course: `Blockchain Applications in Higher Education (Faculty & Administrators)`,
+    primary: `Blockchain applications in higher education course`,
+    awareness: `How universities verify academic credentials with blockchain`,
+    comparison: `Digital credential platforms vs. blockchain academic records`,
+    outcome: `I help higher education leaders evaluate and deploy secure credential systems — Lead magnet: Higher-Ed Credential Implementation Syllabus`
+  },
+  'principals': {
+    course: `Leadership Development Program for School Principals`,
+    primary: `Leadership development program for school principals`,
+    awareness: `How school principals can lead instructional change effectively`,
+    comparison: `Best coaching frameworks for K-12 school leaders`,
+    outcome: `I help school principals build collaborative faculty culture and measurable school improvement — Lead magnet: Principal 90-Day Leadership Guide`
+  },
+  'gamification': {
+    course: `Gamification in Education Certification for Educators`,
+    primary: `Gamification in education certification for educators`,
+    awareness: `How to use gamification to boost classroom engagement`,
+    comparison: `Best gamification strategies for online and blended courses`,
+    outcome: `I help educators design motivating, mastery-driven learning experiences — Lead magnet: Classroom Gamification Design Checklist`
+  }
+};
+
+const CLUSTER_DETAILS = {
+  pillar: {
+    role: `Hub · Pillar Page`,
+    title: `The Complete Guide to AI in Education for Teachers`,
+    desc: `Provides the comprehensive overview (the “syllabus”) of your flagship theme. It links outward to every supporting cluster post and links directly to your lead magnet and course landing page.`,
+    rule: `Link the pillar page to every supporting post using descriptive anchor text—for example, “learn how AI can support classroom assessment” rather than generic phrases like “click here.”`
+  },
+  posts: {
+    role: `Spokes · 5–8 Cluster Posts`,
+    title: `Focused Articles Answering Specific Learner Questions`,
+    desc: `Each post targets one concrete question (lesson planning, classroom assessment, responsible AI use, academic integrity, or teacher productivity) and links back to the central pillar page.`,
+    rule: `Link every cluster post to the pillar page, cross-link closely connected posts, and include a course CTA only after delivering genuinely helpful answers.`
+  },
+  assets: {
+    role: `Trust · Lead Magnets & Webinars`,
+    title: `Free Checklist, Prompt Pack & Academic Integrity Webinar`,
+    desc: `Captures email subscribers from problem-aware and solution-aware readers who are not ready to enroll on their first visit.`,
+    rule: `Place lead magnets naturally inside blog posts and pillar sections, then track downloads and subsequent enrollments via UTM links and your CRM.`
+  },
+  course: {
+    role: `Enroll · Dedicated Course Landing Page`,
+    title: `AI in Education Course for Teachers`,
+    desc: `Serves as the destination for decision-aware searches and qualified readers moving from the pillar guide or cluster articles toward enrollment.`,
+    rule: `Avoid directing every blog post to your homepage; route qualified readers to the dedicated course page where syllabus, proof, FAQs, and one primary CTA live.`
+  }
+};
+
+function jumpToPart(sectionId, btnEl) {
+  const target = document.getElementById(sectionId);
+  if (target) {
+    target.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+  const navButtons = document.querySelectorAll(`.series-nav-card`);
+  navButtons.forEach(function(btn) {
+    btn.classList.remove(`is-active`);
+  });
+  if (btnEl) {
+    btnEl.classList.add(`is-active`);
+  }
+}
+
+function selectTab(groupName, panelId, activeBtn) {
+  const group = document.querySelector(`[data-tab-group="` + groupName + `"]`);
+  if (!group) return;
+  const tabs = group.querySelectorAll(`[role="tab"]`);
+  const panels = group.querySelectorAll(`[role="tabpanel"]`);
+  tabs.forEach(function(tab) {
+    tab.setAttribute(`aria-selected`, tab === activeBtn ? `true` : `false`);
+  });
+  panels.forEach(function(panel) {
+    if (panel.id === panelId) {
+      panel.removeAttribute(`hidden`);
+    } else {
+      panel.setAttribute(`hidden`, `hidden`);
+    }
+  });
+}
+
+function loadKeywordPreset(key) {
+  const preset = KEYWORD_PRESETS[key];
+  if (!preset) return;
+  const courseEl = document.getElementById(`kw-course`);
+  const primaryEl = document.getElementById(`kw-primary`);
+  const awareEl = document.getElementById(`kw-awareness`);
+  const compEl = document.getElementById(`kw-comparison`);
+  const outEl = document.getElementById(`kw-outcome`);
+  if (courseEl) courseEl.value = preset.course;
+  if (primaryEl) primaryEl.value = preset.primary;
+  if (awareEl) awareEl.value = preset.awareness;
+  if (compEl) compEl.value = preset.comparison;
+  if (outEl) outEl.value = preset.outcome;
+  saveKeywordMap();
+}
+
+function saveKeywordMap() {
+  const courseEl = document.getElementById(`kw-course`);
+  const primaryEl = document.getElementById(`kw-primary`);
+  const awareEl = document.getElementById(`kw-awareness`);
+  const compEl = document.getElementById(`kw-comparison`);
+  const outEl = document.getElementById(`kw-outcome`);
+  appState.kwCourse = courseEl ? courseEl.value : ``;
+  appState.kwPrimary = primaryEl ? primaryEl.value : ``;
+  appState.kwAwareness = awareEl ? awareEl.value : ``;
+  appState.kwComparison = compEl ? compEl.value : ``;
+  appState.kwOutcome = outEl ? outEl.value : ``;
+  const statusEl = document.getElementById(`kw-save-status`);
+  if (statusEl) statusEl.textContent = `Updated`;
+  refreshProgressAndSummary();
+  schedulePersist();
+}
+
+function toggleChecklistItem(checkbox) {
+  if (!checkbox) return;
+  const id = checkbox.getAttribute(`data-check-id`);
+  if (!id) return;
+  appState.checklist[id] = checkbox.checked;
+  const parent = checkbox.closest(`.check-item`);
+  if (parent) {
+    if (checkbox.checked) {
+      parent.classList.add(`is-checked`);
+    } else {
+      parent.classList.remove(`is-checked`);
+    }
+  }
+  refreshProgressAndSummary();
+  schedulePersist();
+}
+
+function setAllChecklist(checkedState) {
+  const boxes = document.querySelectorAll(`#lp-checklist input[type="checkbox"]`);
+  boxes.forEach(function(box) {
+    box.checked = checkedState;
+    const id = box.getAttribute(`data-check-id`);
+    if (id) appState.checklist[id] = checkedState;
+    const parent = box.closest(`.check-item`);
+    if (parent) {
+      if (checkedState) parent.classList.add(`is-checked`);
+      else parent.classList.remove(`is-checked`);
+    }
+  });
+  refreshProgressAndSummary();
+  schedulePersist();
+}
+
+function selectClusterNode(nodeKey, btnEl) {
+  currentClusterNode = nodeKey;
+  const buttons = document.querySelectorAll(`.cluster-node-btn`);
+  buttons.forEach(function(btn) {
+    btn.setAttribute(`aria-pressed`, btn === btnEl ? `true` : `false`);
+  });
+
+  const info = CLUSTER_DETAILS[nodeKey];
+  if (info) {
+    const roleEl = document.getElementById(`cluster-detail-role`);
+    const titleEl = document.getElementById(`cluster-detail-title`);
+    const descEl = document.getElementById(`cluster-detail-desc`);
+    const ruleEl = document.getElementById(`cluster-detail-rule`);
+    if (roleEl) roleEl.textContent = info.role;
+    if (titleEl) titleEl.textContent = info.title;
+    if (descEl) descEl.textContent = info.desc;
+    if (ruleEl) ruleEl.textContent = info.rule;
+  }
+
+  updateClusterSvgLinks();
+}
+
+function toggleAntiPattern() {
+  antiPatternVisible = !antiPatternVisible;
+  const btn = document.getElementById(`toggle-antipattern-btn`);
+  if (btn) {
+    btn.setAttribute(`aria-pressed`, antiPatternVisible ? `true` : `false`);
+    btn.textContent = antiPatternVisible ? `Showing Mistake: Homepage-Only Linking` : `Compare Mistake: Homepage-Only Linking`;
+  }
+  updateClusterSvgLinks();
+}
+
+function updateClusterSvgLinks() {
+  const allLines = [`link-sp1`, `link-sp2`, `link-sp3`, `link-sp4`, `link-sp5`, `link-cross`, `link-lead`, `link-course`, `link-lead-course`];
+  allLines.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove(`is-active`, `is-anti`);
+  });
+
+  if (antiPatternVisible) {
+    [`link-sp1`, `link-sp2`, `link-sp3`, `link-sp4`, `link-sp5`].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add(`is-anti`);
+    });
+    const roleEl = document.getElementById(`cluster-detail-role`);
+    const titleEl = document.getElementById(`cluster-detail-title`);
+    const descEl = document.getElementById(`cluster-detail-desc`);
+    const ruleEl = document.getElementById(`cluster-detail-rule`);
+    if (roleEl) roleEl.textContent = `Common Mistake · Disconnected Posts`;
+    if (titleEl) titleEl.textContent = `Sending Every Article Straight to the Homepage`;
+    if (descEl) descEl.textContent = `When disconnected posts ignore the pillar page or route everyone to a generic homepage, search engines miss topical depth and readers lose momentum.`;
+    if (ruleEl) ruleEl.textContent = `Fix: Connect every supporting post to the pillar guide and route high-intent readers directly to the course landing page.`;
+    return;
+  }
+
+  const activeMap = {
+    pillar: [`link-sp1`, `link-sp2`, `link-sp3`, `link-sp4`, `link-sp5`, `link-lead`, `link-course`],
+    posts: [`link-sp1`, `link-sp2`, `link-sp3`, `link-sp4`, `link-sp5`, `link-cross`],
+    assets: [`link-lead`, `link-lead-course`],
+    course: [`link-course`, `link-lead-course`]
+  };
+  const activeIds = activeMap[currentClusterNode] || activeMap.pillar;
+  activeIds.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add(`is-active`);
+  });
+}
+
+function loadClusterPreset() {
+  const c = document.getElementById(`cl-course`);
+  const t = document.getElementById(`cl-theme`);
+  const p = document.getElementById(`cl-pillar`);
+  const cta = document.getElementById(`cl-cta`);
+  const posts = document.getElementById(`cl-posts`);
+  if (c) c.value = `AI in Education for Teachers`;
+  if (t) t.value = `AI for teachers`;
+  if (p) p.value = `The Complete Guide to AI in Education for Teachers`;
+  if (cta) cta.value = `Free AI Lesson-Planning Checklist, Prompt Pack & Academic Integrity Webinar`;
+  if (posts) posts.value = `1. How Teachers Can Use AI for Lesson Planning\n2. AI Tools for Classroom Assessment\n3. How to Teach Students Responsible AI Use\n4. AI and Academic Integrity: A Practical Guide for Schools\n5. Best AI Tools for Teacher Productivity`;
+  saveClusterPlan();
+}
+
+function saveClusterPlan() {
+  const c = document.getElementById(`cl-course`);
+  const t = document.getElementById(`cl-theme`);
+  const p = document.getElementById(`cl-pillar`);
+  const cta = document.getElementById(`cl-cta`);
+  const posts = document.getElementById(`cl-posts`);
+  appState.clCourse = c ? c.value : ``;
+  appState.clTheme = t ? t.value : ``;
+  appState.clPillar = p ? p.value : ``;
+  appState.clCta = cta ? cta.value : ``;
+  appState.clPosts = posts ? posts.value : ``;
+  refreshProgressAndSummary();
+  schedulePersist();
+}
+
+/* Dedicated dual-input slider/number handlers (no snap-back) */
+function syncImpressionsFromSlider(val) {
+  const numEl = document.getElementById(`num-impressions`);
+  if (numEl) numEl.value = val;
+  appState.funnel.impressions = Math.max(100, Number(val) || 100);
+  updateFunnelView();
+  schedulePersist();
+}
+function syncImpressionsFromNumber(val) {
+  const slEl = document.getElementById(`slider-impressions`);
+  const num = Math.max(100, Number(val) || 100);
+  if (slEl) slEl.value = Math.min(50000, num);
+  appState.funnel.impressions = num;
+  updateFunnelView();
+  schedulePersist();
+}
+
+function syncClicksFromSlider(val) {
+  const numEl = document.getElementById(`num-clicks`);
+  if (numEl) numEl.value = val;
+  appState.funnel.clicks = Math.max(1, Number(val) || 1);
+  updateFunnelView();
+  schedulePersist();
+}
+function syncClicksFromNumber(val) {
+  const slEl = document.getElementById(`slider-clicks`);
+  const num = Math.max(1, Number(val) || 1);
+  if (slEl) slEl.value = Math.min(10000, num);
+  appState.funnel.clicks = num;
+  updateFunnelView();
+  schedulePersist();
+}
+
+function syncEngageFromSlider(val) {
+  const numEl = document.getElementById(`num-engage`);
+  if (numEl) numEl.value = val;
+  appState.funnel.engage = Math.min(100, Math.max(1, Number(val) || 1));
+  updateFunnelView();
+  schedulePersist();
+}
+function syncEngageFromNumber(val) {
+  const slEl = document.getElementById(`slider-engage`);
+  const num = Math.min(100, Math.max(1, Number(val) || 1));
+  if (slEl) slEl.value = num;
+  appState.funnel.engage = num;
+  updateFunnelView();
+  schedulePersist();
+}
+
+function syncLeadsFromSlider(val) {
+  const numEl = document.getElementById(`num-leads`);
+  if (numEl) numEl.value = val;
+  appState.funnel.leads = Math.max(0, Number(val) || 0);
+  updateFunnelView();
+  schedulePersist();
+}
+function syncLeadsFromNumber(val) {
+  const slEl = document.getElementById(`slider-leads`);
+  const num = Math.max(0, Number(val) || 0);
+  if (slEl) slEl.value = Math.min(1000, num);
+  appState.funnel.leads = num;
+  updateFunnelView();
+  schedulePersist();
+}
+
+function syncVisitsFromSlider(val) {
+  const numEl = document.getElementById(`num-visits`);
+  if (numEl) numEl.value = val;
+  appState.funnel.visits = Math.max(0, Number(val) || 0);
+  updateFunnelView();
+  schedulePersist();
+}
+function syncVisitsFromNumber(val) {
+  const slEl = document.getElementById(`slider-visits`);
+  const num = Math.max(0, Number(val) || 0);
+  if (slEl) slEl.value = Math.min(3000, num);
+  appState.funnel.visits = num;
+  updateFunnelView();
+  schedulePersist();
+}
+
+function syncEnrollFromSlider(val) {
+  const numEl = document.getElementById(`num-enroll`);
+  if (numEl) numEl.value = val;
+  appState.funnel.enroll = Math.max(0, Number(val) || 0);
+  updateFunnelView();
+  schedulePersist();
+}
+function syncEnrollFromNumber(val) {
+  const slEl = document.getElementById(`slider-enroll`);
+  const num = Math.max(0, Number(val) || 0);
+  if (slEl) slEl.value = Math.min(150, num);
+  appState.funnel.enroll = num;
+  updateFunnelView();
+  schedulePersist();
+}
+
+function applyFunnelPreset(name) {
+  const presets = {
+    'healthy': { impressions: 18000, clicks: 900, engage: 64, leads: 95, visits: 240, enroll: 14 },
+    'low-ctr': { impressions: 24000, clicks: 260, engage: 58, leads: 26, visits: 65, enroll: 4 },
+    'low-engage': { impressions: 16000, clicks: 880, engage: 28, leads: 18, visits: 45, enroll: 2 },
+    'low-trust': { impressions: 15000, clicks: 820, engage: 68, leads: 14, visits: 52, enroll: 2 },
+    'low-enroll': { impressions: 19000, clicks: 950, engage: 66, leads: 110, visits: 380, enroll: 3 }
+  };
+  const p = presets[name];
+  if (!p) return;
+  appState.funnel = Object.assign({}, p);
+  applyFunnelInputsToDom();
+  updateFunnelView();
+  schedulePersist();
+}
+
+function applyFunnelInputsToDom() {
+  const f = appState.funnel;
+  const pairs = [
+    [`slider-impressions`, `num-impressions`, f.impressions, 50000],
+    [`slider-clicks`, `num-clicks`, f.clicks, 10000],
+    [`slider-engage`, `num-engage`, f.engage, 100],
+    [`slider-leads`, `num-leads`, f.leads, 1000],
+    [`slider-visits`, `num-visits`, f.visits, 3000],
+    [`slider-enroll`, `num-enroll`, f.enroll, 150]
+  ];
+  pairs.forEach(function(item) {
+    const sl = document.getElementById(item[0]);
+    const nu = document.getElementById(item[1]);
+    if (sl) sl.value = Math.min(item[3], item[2]);
+    if (nu) nu.value = item[2];
+  });
+}
+
+function updateFunnelView() {
+  const f = appState.funnel;
+  const ctr = f.impressions > 0 ? (f.clicks / f.impressions) * 100 : 0;
+  const engagedSessions = Math.round((f.clicks * f.engage) / 100);
+  const leadRate = f.clicks > 0 ? (f.leads / f.clicks) * 100 : 0;
+  const courseCvr = f.visits > 0 ? (f.enroll / f.visits) * 100 : 0;
+
+  const kpiCtr = document.getElementById(`kpi-ctr`);
+  const kpiLead = document.getElementById(`kpi-lead-rate`);
+  const kpiCvr = document.getElementById(`kpi-course-cvr`);
+  if (kpiCtr) kpiCtr.textContent = ctr.toFixed(1) + `%`;
+  if (kpiLead) kpiLead.textContent = leadRate.toFixed(1) + `%`;
+  if (kpiCvr) kpiCvr.textContent = courseCvr.toFixed(1) + `%`;
+
+  /* Draw clean horizontal SVG stage progression bars */
+  const barsGroup = document.getElementById(`funnel-bars`);
+  if (barsGroup) {
+    const stages = [
+      { label: `01 Discover (Clicks)`, val: f.clicks, sub: ctr.toFixed(1) + `% CTR`, maxRef: Math.max(f.clicks, 1), color: `var(--data-3)` },
+      { label: `02 Engage (Active)`, val: engagedSessions, sub: f.engage + `% rate`, maxRef: Math.max(f.clicks, 1), color: `var(--data-1)` },
+      { label: `03 Trust (Leads)`, val: f.leads, sub: leadRate.toFixed(1) + `% of clicks`, maxRef: Math.max(f.clicks, 1), color: `var(--data-2)` },
+      { label: `04 Course Visits`, val: f.visits, sub: `from SEO + cluster`, maxRef: Math.max(f.clicks, 1), color: `var(--data-1)` },
+      { label: `05 Enrollments`, val: f.enroll, sub: courseCvr.toFixed(1) + `% page CVR`, maxRef: Math.max(f.clicks, 1), color: `var(--primary-active)` }
+    ];
+
+    let svgHtml = ``;
+    const barMaxW = 225;
+    const startX = 160;
+    stages.forEach(function(st, idx) {
+      const y = 14 + idx * 45;
+      const ratio = Math.min(1, Math.max(0.03, st.val / st.maxRef));
+      const w = Math.round(ratio * barMaxW);
+      svgHtml += `<text x="4" y="` + (y + 18) + `" style="font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--on-surface);">` + st.label + `</text>`;
+      svgHtml += `<rect x="` + startX + `" y="` + (y + 4) + `" width="` + barMaxW + `" height="20" rx="3" style="fill: var(--surface-container);" />`;
+      svgHtml += `<rect x="` + startX + `" y="` + (y + 4) + `" width="` + w + `" height="20" rx="3" style="fill: ` + st.color + `;" />`;
+      svgHtml += `<text x="` + (startX + barMaxW + 10) + `" y="` + (y + 18) + `" style="font-family: var(--font-label); font-size: 11.5px; font-weight: 600; fill: var(--on-surface);">` + st.val.toLocaleString(`en-US`) + ` (` + st.sub + `)</text>`;
+    });
+    barsGroup.innerHTML = svgHtml;
+  }
+
+  /* Automated diagnostic pattern from Part 4 */
+  const diagBox = document.getElementById(`funnel-diagnosis-box`);
+  const diagLabel = document.getElementById(`diagnosis-pattern-label`);
+  const diagTitle = document.getElementById(`diagnosis-title`);
+  const diagText = document.getElementById(`diagnosis-text`);
+
+  let patternClass = `diagnosis-card--healthy`;
+  let labelStr = `Funnel Diagnosis · Healthy`;
+  let titleStr = `Balanced Stage-to-Stage Progression`;
+  let textStr = `Clicks, engagement, lead capture, and course-page conversion are all converting smoothly. Keep expanding cluster posts around topics generating leads.`;
+
+  if (ctr < 2.0) {
+    patternClass = `diagnosis-card--warn`;
+    labelStr = `Diagnostic Pattern · High Impressions, Low Clicks`;
+    titleStr = `Action Needed: Improve Title Tags & Meta Descriptions`;
+    textStr = `Your CTR is ` + ctr.toFixed(1) + `%. Pages appear in search results, but titles and meta descriptions are not persuading learners to click. Clarify the audience and benefit.`;
+  } else if (f.engage < 40) {
+    patternClass = `diagnosis-card--warn`;
+    labelStr = `Diagnostic Pattern · High Clicks, Low Engagement`;
+    titleStr = `Action Needed: Fix Intent Match, Structure & Readability`;
+    textStr = `Engagement rate is ` + f.engage + `%. Visitors leave quickly because the article does not deliver what its headline promised or lacks clear formatting.`;
+  } else if (leadRate < 3.5) {
+    patternClass = `diagnosis-card--warn`;
+    labelStr = `Diagnostic Pattern · High Engagement, Low Conversions`;
+    titleStr = `Action Needed: Strengthen Internal Links, Lead Magnets & CTAs`;
+    textStr = `Readers engage (` + f.engage + `%), yet only ` + leadRate.toFixed(1) + `% subscribe or download a resource. Add relevant checklists, prompt packs, and contextual pillar links.`;
+  } else if (f.visits >= 100 && courseCvr < 2.0) {
+    patternClass = `diagnosis-card--alert`;
+    labelStr = `Diagnostic Pattern · High Course Visits, Low Enrollments`;
+    titleStr = `Action Needed: Improve Course Clarity, Proof & Pricing Transparency`;
+    textStr = `Visitors reach your course page (` + f.visits + ` visits), but conversion rate is ` + courseCvr.toFixed(1) + `%. Review your opening promise, instructor proof, FAQs, and transparent pricing.`;
+  }
+
+  if (diagBox) {
+    diagBox.className = `diagnosis-card ` + patternClass;
+  }
+  if (diagLabel) diagLabel.textContent = labelStr;
+  if (diagTitle) diagTitle.textContent = titleStr;
+  if (diagText) diagText.textContent = textStr;
+
+  const summaryEnroll = document.getElementById(`summary-funnel-enroll`);
+  const summaryDiag = document.getElementById(`summary-funnel-diag`);
+  if (summaryEnroll) summaryEnroll.textContent = f.enroll + ` enrollments / mo (` + courseCvr.toFixed(1) + `% CVR)`;
+  if (summaryDiag) summaryDiag.textContent = titleStr;
+}
+
+function refreshProgressAndSummary() {
+  const kwFields = [appState.kwCourse, appState.kwPrimary, appState.kwAwareness, appState.kwComparison, appState.kwOutcome];
+  const kwDone = kwFields.filter(function(v) { return v && v.trim().length > 0; }).length;
+
+  const totalChecks = 12;
+  const checkedCount = Object.keys(appState.checklist).filter(function(k) { return appState.checklist[k]; }).length;
+
+  const clFields = [appState.clCourse, appState.clTheme, appState.clPillar, appState.clCta, appState.clPosts];
+  const clDone = clFields.filter(function(v) { return v && v.trim().length > 0; }).length;
+
+  const totalItems = 5 + totalChecks + 5;
+  const completedItems = kwDone + checkedCount + clDone;
+  const pct = Math.round((completedItems / totalItems) * 100);
+
+  const labelEl = document.getElementById(`overall-progress-label`);
+  const fillEl = document.getElementById(`overall-progress-fill`);
+  const barEl = document.getElementById(`overall-progress-bar`);
+  const capEl = document.getElementById(`overall-progress-caption`);
+  const auditPill = document.getElementById(`audit-score-pill`);
+
+  if (labelEl) labelEl.textContent = pct + `% Complete`;
+  if (fillEl) fillEl.style.width = pct + `%`;
+  if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+  if (auditPill) auditPill.textContent = checkedCount + ` / ` + totalChecks + ` Verified`;
+
+  if (capEl) {
+    if (pct === 0) {
+      capEl.textContent = `Complete the weekly keyword map, landing page audit, and cluster plan below to build your exportable strategy.`;
+    } else if (pct < 100) {
+      capEl.textContent = kwDone + `/5 keyword fields, ` + checkedCount + `/12 landing page checks, and ` + clDone + `/5 cluster items completed.`;
+    } else {
+      capEl.textContent = `All 22 playbook steps completed. Export your four-part SEO action plan at the bottom of the guide.`;
+    }
+  }
+
+  /* Summary cards at bottom */
+  const sumCourse = document.getElementById(`summary-course-name`);
+  const sumKw = document.getElementById(`summary-course-kw`);
+  const sumAudit = document.getElementById(`summary-audit-score`);
+  const sumPillar = document.getElementById(`summary-cluster-pillar`);
+  const sumTheme = document.getElementById(`summary-cluster-theme`);
+
+  if (sumCourse) sumCourse.textContent = appState.kwCourse ? appState.kwCourse : `Not started yet`;
+  if (sumKw) sumKw.textContent = appState.kwPrimary ? `Primary keyword: ` + appState.kwPrimary : `Fill in your flagship course above.`;
+  if (sumAudit) sumAudit.textContent = checkedCount + ` of ` + totalChecks + ` verified`;
+  if (sumPillar) sumPillar.textContent = appState.clPillar ? appState.clPillar : `Not started yet`;
+  if (sumTheme) sumTheme.textContent = appState.clTheme ? `Theme: ` + appState.clTheme : `Define your pillar title and 5 posts.`;
+}
+
+function schedulePersist() {
+  if (persistTimer) clearTimeout(persistTimer);
+  persistTimer = setTimeout(async function() {
+    const statusEl = document.getElementById(`workspace-status`);
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      try {
+        await window.notebookAppApi.setAppState(appState);
+        if (statusEl) statusEl.textContent = `Saved to workspace`;
+      } catch (e) {
+        if (statusEl) statusEl.textContent = `Unable to persist state in this preview`;
+      }
+    }
+  }, 250);
+}
+
+function restoreState(saved) {
+  if (!saved || typeof saved !== `object`) return;
+  appState = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+  if (!appState.checklist) appState.checklist = {};
+  if (!appState.funnel) appState.funnel = Object.assign({}, DEFAULT_STATE.funnel);
+
+  const mapPairs = [
+    [`kw-course`, appState.kwCourse],
+    [`kw-primary`, appState.kwPrimary],
+    [`kw-awareness`, appState.kwAwareness],
+    [`kw-comparison`, appState.kwComparison],
+    [`kw-outcome`, appState.kwOutcome],
+    [`cl-course`, appState.clCourse],
+    [`cl-theme`, appState.clTheme],
+    [`cl-pillar`, appState.clPillar],
+    [`cl-cta`, appState.clCta],
+    [`cl-posts`, appState.clPosts]
+  ];
+  mapPairs.forEach(function(pair) {
+    const el = document.getElementById(pair[0]);
+    if (el && typeof pair[1] === `string`) el.value = pair[1];
+  });
+
+  const boxes = document.querySelectorAll(`#lp-checklist input[type="checkbox"]`);
+  boxes.forEach(function(box) {
+    const id = box.getAttribute(`data-check-id`);
+    const checked = Boolean(id && appState.checklist[id]);
+    box.checked = checked;
+    const parent = box.closest(`.check-item`);
+    if (parent) {
+      if (checked) parent.classList.add(`is-checked`);
+      else parent.classList.remove(`is-checked`);
+    }
+  });
+
+  applyFunnelInputsToDom();
+}
+
+function exportActionPlan(format) {
+  const checkedCount = Object.keys(appState.checklist).filter(function(k) { return appState.checklist[k]; }).length;
+  const f = appState.funnel;
+  const ctr = f.impressions > 0 ? ((f.clicks / f.impressions) * 100).toFixed(1) : `0.0`;
+  const cvr = f.visits > 0 ? ((f.enroll / f.visits) * 100).toFixed(1) : `0.0`;
+  const diagEl = document.getElementById(`diagnosis-title`);
+  const diagTitle = diagEl ? diagEl.textContent : ``;
+
+  let content = ``;
+  let contentType = `text/plain`;
+  let filename = `course-seo-action-plan.txt`;
+
+  if (format === `csv`) {
+    contentType = `text/csv`;
+    filename = `course-seo-action-plan.csv`;
+    const rows = [
+      [`Section`, `Item`, `Value`],
+      [`Part 1 - Keyword Map`, `Flagship Course`, appState.kwCourse || `(empty)`],
+      [`Part 1 - Keyword Map`, `Primary Course Keyword`, appState.kwPrimary || `(empty)`],
+      [`Part 1 - Keyword Map`, `Awareness Blog Topic`, appState.kwAwareness || `(empty)`],
+      [`Part 1 - Keyword Map`, `Comparison Blog Topic`, appState.kwComparison || `(empty)`],
+      [`Part 1 - Keyword Map`, `Course Outcome & Lead Magnet`, appState.kwOutcome || `(empty)`],
+      [`Part 2 - Landing Page Audit`, `Verified Checklist Items`, checkedCount + ` of 12`],
+      [`Part 3 - Content Cluster`, `Course Name`, appState.clCourse || `(empty)`],
+      [`Part 3 - Content Cluster`, `Cluster Theme`, appState.clTheme || `(empty)`],
+      [`Part 3 - Content Cluster`, `Pillar Page Title`, appState.clPillar || `(empty)`],
+      [`Part 3 - Content Cluster`, `Lead Magnet or CTA`, appState.clCta || `(empty)`],
+      [`Part 4 - SEO Funnel`, `Monthly Impressions`, String(f.impressions)],
+      [`Part 4 - SEO Funnel`, `Monthly Clicks / Sessions`, String(f.clicks)],
+      [`Part 4 - SEO Funnel`, `Organic CTR`, ctr + `%`],
+      [`Part 4 - SEO Funnel`, `Engagement Rate`, f.engage + `%`],
+      [`Part 4 - SEO Funnel`, `Email / Lead Downloads`, String(f.leads)],
+      [`Part 4 - SEO Funnel`, `Course-Page Visits`, String(f.visits)],
+      [`Part 4 - SEO Funnel`, `Monthly Enrollments`, String(f.enroll)],
+      [`Part 4 - SEO Funnel`, `Course-Page Conversion Rate`, cvr + `%`],
+      [`Part 4 - SEO Funnel`, `Diagnostic Priority`, diagTitle]
+    ];
+    content = rows.map(function(r) {
+      return r.map(function(cell) {
+        return `"` + String(cell).replace(/"/g, `""`) + `"`;
+      }).join(`,`);
+    }).join(`\n`);
+  } else {
+    content = [
+      `SEO FOR COURSE CREATORS & EDTECH BRANDS — 4-PART ACTION PLAN`,
+      `============================================================`,
+      ``,
+      `PART 1: ONE-PAGE KEYWORD MAP`,
+      `- Flagship Course & Audience: ` + (appState.kwCourse || `(Not filled in)`),
+      `- Primary Course Keyword: ` + (appState.kwPrimary || `(Not filled in)`),
+      `- Awareness-Stage Blog Topic: ` + (appState.kwAwareness || `(Not filled in)`),
+      `- Comparison-Stage Blog Topic: ` + (appState.kwComparison || `(Not filled in)`),
+      `- Course Outcome & Lead Magnet: ` + (appState.kwOutcome || `(Not filled in)`),
+      ``,
+      `PART 2: LANDING PAGE SEO AUDIT`,
+      `- Verified Items: ` + checkedCount + ` of 12`,
+      ``,
+      `PART 3: CONTENT CLUSTER PLAN`,
+      `- Course Name: ` + (appState.clCourse || `(Not filled in)`),
+      `- Cluster Theme: ` + (appState.clTheme || `(Not filled in)`),
+      `- Pillar Page Title: ` + (appState.clPillar || `(Not filled in)`),
+      `- Lead Magnet / CTA: ` + (appState.clCta || `(Not filled in)`),
+      `- Supporting Blog Topics:\n` + (appState.clPosts || `(Not filled in)`),
+      ``,
+      `PART 4: MONTHLY SEO FUNNEL SNAPSHOT`,
+      `- Impressions: ` + f.impressions + ` | Clicks: ` + f.clicks + ` (CTR: ` + ctr + `%)`,
+      `- Engagement Rate: ` + f.engage + `% | Leads/Downloads: ` + f.leads,
+      `- Course-Page Visits: ` + f.visits + ` | Enrollments: ` + f.enroll + ` (CVR: ` + cvr + `%)`,
+      `- Diagnostic Focus: ` + diagTitle
+    ].join(`\n`);
+  }
+
+  const statusEl = document.getElementById(`workspace-status`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: contentType,
+      encoding: `UTF-8`,
+      filename: filename
+    });
+    if (statusEl) statusEl.textContent = `Downloaded ` + filename;
+  } else {
+    const blob = new Blob([content], { type: contentType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement(`a`);
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    if (statusEl) statusEl.textContent = `Downloaded ` + filename;
+  }
+}
+
+async function resetWorkspace(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click Again to Confirm Reset`;
+    setTimeout(function() {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Workspace`;
+      }
+    }, 4500);
+    return;
+  }
+
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset Workspace`;
+  appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  restoreState(appState);
+  updateFunnelView();
+  refreshProgressAndSummary();
+  const statusEl = document.getElementById(`workspace-status`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {}
+  }
+  if (statusEl) statusEl.textContent = `Workspace reset to defaults`;
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) {
+        restoreState(saved);
+      }
+    } catch (e) {}
+  }
+
+  updateClusterSvgLinks();
+  updateFunnelView();
+  refreshProgressAndSummary();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
